@@ -17,7 +17,7 @@ export const UI_COPY = {
     },
     hero: {
       eyebrow: 'Abington, MA · Homemade with love ♡',
-      lead: 'Balas Baianas caramelizadas no ponto exato, docinhos de Leite Ninho, bolos e presentes feitos em pequenos lotes — com o carinho da confeitaria brasileira.',
+      lead: 'Bolos, pudim cremoso, docinhos de Leite Ninho, bomba de morango, caixas presenteáveis e balas caramelizadas feitos em pequenos lotes para cada ocasião especial.',
       storySwitcherLabel: 'Escolha uma linha de doces',
       textureToggleLabel: 'Textura & detalhe',
       prev: 'Anterior',
@@ -58,12 +58,12 @@ export const UI_COPY = {
     },
     editorial: {
       eyebrow: 'Confeitaria Afetiva Brasileira',
-      headline: 'Crocante por fora, macia por dentro — feita à mão em Abington.',
-      marqueeLine: 'HOMEMADE WITH LOVE · ABINGTON, MA · BALAS CARAMELIZADAS · ',
-      quote: '“Brilho de encher os olhos, a crocância certa do caramelo e o sabor macio feito à mão que transforma qualquer momento em memória.”',
+      headline: 'Sabor de verdade, feito à mão em pequenos lotes em Abington.',
+      marqueeLine: 'HOMEMADE WITH LOVE · ABINGTON, MA · DOCES GOURMET · ',
+      quote: '“Dos docinhos de Leite Ninho às bombas de morango, pudim e caixas presenteáveis — cada detalhe leva o cuidado que transforma um momento simples em lembrança.”',
       notes: [
         { label: 'Produção', value: 'Pequenos lotes frescos sob encomenda' },
-        { label: 'Assinatura', value: 'Caramelo âmbar fino e brilhante' },
+        { label: 'Variedade', value: 'Bolos, docinhos, presentes e balas' },
         { label: 'Atendimento', value: 'Português & Inglês via WhatsApp' },
       ],
       cta: 'Montar minha encomenda',
@@ -239,7 +239,7 @@ export const UI_COPY = {
     },
     hero: {
       eyebrow: 'Abington, MA · Homemade with love ♡',
-      lead: 'Crisp caramelized Balas Baianas, heart-stamped Leite Ninho sweets, cakes, and gift boxes crafted in small batches — bringing Brazilian warmth to every occasion.',
+      lead: 'Layered cakes, silky pudim, heart-stamped Leite Ninho sweets, strawberry chocolate bombs, gift boxes, and caramelized balas crafted in small batches.',
       storySwitcherLabel: 'Choose a sweet collection',
       textureToggleLabel: 'Texture & detail',
       prev: 'Previous',
@@ -280,12 +280,12 @@ export const UI_COPY = {
     },
     editorial: {
       eyebrow: 'Artisan Brazilian Confections',
-      headline: 'Crisp outside, velvety inside — handmade in Abington.',
-      marqueeLine: 'HOMEMADE WITH LOVE · ABINGTON, MA · CARAMELIZED BALAS · ',
-      quote: '“Mirror-gloss amber caramel, the delicate crunch on the outside, and the soft handmade heart inside that turns any gathering into a lasting memory.”',
+      headline: 'Genuine flavor, handcrafted in small batches in Abington.',
+      marqueeLine: 'HOMEMADE WITH LOVE · ABINGTON, MA · ARTISAN SWEETS · ',
+      quote: '“From heart-stamped Leite Ninho sweets and strawberry bombs to pudim and ribboned gift boxes — every detail turns a gathering into a warm memory.”',
       notes: [
         { label: 'Craft', value: 'Fresh small batches made to order' },
-        { label: 'Signature', value: 'Thin, glossy amber caramel shell' },
+        { label: 'Variety', value: 'Cakes, brigadeiros, gifts & balas' },
         { label: 'Service', value: 'English & Portuguese via WhatsApp' },
       ],
       cta: 'Build my inquiry',

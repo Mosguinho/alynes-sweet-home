@@ -95,12 +95,6 @@ export function App() {
     if (found) setActiveSweet(found);
   };
 
-  const handleOrderDirect = (sweetId: string) => {
-    const found = SWEETS_CATALOG.find((s) => s.id === sweetId);
-    if (found) addQuickSweet(found);
-    scrollToOrder();
-  };
-
   const handleSelectOrderOption = (option: OrderOption) => {
     const suggested = SWEETS_CATALOG.find((s) => s.id === option.suggestedSweetId);
     if (suggested) addQuickSweet(suggested);
@@ -141,10 +135,8 @@ export function App() {
       <main id="main-content">
         <HeroAtelier
           locale={locale}
-          selectedSweets={selectedSweets}
-          onToggleSelect={toggleSelectSweet}
           onOpenSweetById={openSweetById}
-          onOrderDirect={handleOrderDirect}
+          onScrollToOrder={scrollToOrder}
         />
 
         <SignatureShowcase

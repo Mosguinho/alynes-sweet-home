@@ -62,6 +62,7 @@ export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProp
 
   return (
     <section
+      id="editorial"
       ref={sectionRef}
       aria-label={copy.editorial.eyebrow}
       className="relative overflow-hidden bg-[#2D1912] text-[#FBF7F2] py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-10"
@@ -118,8 +119,8 @@ export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProp
             className="overflow-hidden rounded-[28px] border border-[#FBF7F2]/14 shadow-[0_32px_70px_-30px_rgba(0,0,0,0.65)] aspect-[4/4.2] sm:aspect-[4/3.8]"
           >
             <img
-              src="/images/instagram/bala-brilho-clean.jpg"
-              alt="Balas caramelizadas douradas e brilhantes feitas à mão na Alyne's Sweet Home"
+              src="/images/instagram/docinho-ninho.jpg"
+              alt="Caixa artesanal de docinhos de Leite Ninho carimbados com coração da Alyne's Sweet Home"
               width={800}
               height={760}
               loading="lazy"
@@ -132,8 +133,8 @@ export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProp
             className="hidden sm:block absolute -bottom-2 -left-6 w-[44%] aspect-[4/3] overflow-hidden rounded-[20px] border-4 border-[#2D1912] shadow-2xl"
           >
             <img
-              src="/images/instagram/bala-calda.jpg"
-              alt="Detalhe do caramelo âmbar escorrendo sobre as balas na cozinha da Alyne"
+              src="/images/instagram/bomba-morango.jpg"
+              alt="Bomba de Morango com fruta inteira, brigadeiro branco e chocolate"
               width={420}
               height={320}
               loading="lazy"

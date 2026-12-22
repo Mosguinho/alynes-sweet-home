@@ -23,12 +23,26 @@ export function SignatureShowcase({
   const [railIndex, setRailIndex] = useState(0);
   const copy = UI_COPY[locale];
 
-  const spotlightIds = ['bala-coco-tradicional', 'caixa-coracao-presente'];
+  const spotlightIds = ['pudim-leite-condensado', 'bala-coco-tradicional'];
   const spotlight = spotlightIds
     .map((id) => SWEETS_CATALOG.find((item) => item.id === id))
     .filter((item): item is SweetItem => Boolean(item));
 
-  const lookbook = SWEETS_CATALOG.filter((item) => !spotlightIds.includes(item.id));
+  const lookbookOrder = [
+    'bolo-nuvem',
+    'bomba-morango',
+    'mousses-verao',
+    'barra-chocolate-coco',
+    'bala-limao',
+    'docinho-ninho-coracao',
+    'bolo-chocolate-ninho',
+    'embalagens-personalizadas',
+    'bala-ninho-nutella',
+    'caixa-coracao-presente',
+  ];
+  const lookbook = lookbookOrder
+    .map((id) => SWEETS_CATALOG.find((item) => item.id === id))
+    .filter((item): item is SweetItem => Boolean(item));
   const isSelected = (id: string) => selectedSweets.some((s) => s.id === id);
 
   const handleScrollRail = (dir: -1 | 1) => {

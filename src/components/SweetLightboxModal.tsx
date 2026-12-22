@@ -116,7 +116,7 @@ export function SweetLightboxModal({
         {/* Right: Content & Actions */}
         <div className="flex flex-col justify-between p-6 sm:p-8 md:overflow-y-auto md:max-h-[90vh]">
           <div>
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#9E590D]">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#9E590D] pr-12">
               {sweet.servingNote[locale]}
             </p>
             <h2

@@ -9,28 +9,28 @@ interface AboutSocialMosaicProps {
 
 const DETAIL_PHOTOS = [
   {
-    src: '/images/instagram/bala-coco-aberta.jpg',
+    src: '/images/instagram/bolo-chocolate-ninho.jpg',
     alt: {
-      pt: 'Bala Baiana caramelizada partida mostrando o recheio macio de coco',
-      en: 'Cracked caramelized Bala Baiana revealing soft coconut center',
+      pt: 'Bolo de chocolate com camadas de creme de Leite Ninho e raspas',
+      en: 'Layered chocolate cake with Leite Ninho cream and curls',
     },
-    objectPosition: 'center center',
+    objectPosition: 'center 55%',
   },
   {
-    src: '/images/instagram/embalagem-adesivo-clean.jpg',
+    src: '/images/instagram/bomba-morango.jpg',
     alt: {
-      pt: 'Embalagens oficiais Alyne’s Sweet Home com balas caramelizadas e laço de cetim',
-      en: 'Official Alyne’s Sweet Home gift boxes and ribbon bags with balas',
+      pt: 'Bomba de morango com chocolate e brigadeiro branco',
+      en: 'Strawberry chocolate bomb with homemade white brigadeiro',
+    },
+    objectPosition: 'center 46%',
+  },
+  {
+    src: '/images/instagram/mousse-morango.jpg',
+    alt: {
+      pt: 'Taça de mousse cremosa de morango da linha de verão',
+      en: 'Cup of creamy strawberry mousse from the summer line',
     },
     objectPosition: 'center 42%',
-  },
-  {
-    src: '/images/instagram/docinho-ninho.jpg',
-    alt: {
-      pt: 'Docinhos de Leite Ninho carimbados com coração',
-      en: 'Heart-stamped Leite Ninho brigadeiros',
-    },
-    objectPosition: 'center center',
   },
   {
     src: '/images/instagram/pudim-caramelo.jpg',

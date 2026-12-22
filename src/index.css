@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Allura", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #fbf7f2;
+  --color-caramel-mist: #f5ecdd;
+  --color-champagne: #f6ebe4;
+  --color-rose-tint: #f7ecee;
+  --color-cocoa-dark: #3b2219;
+  --color-espresso: #3b231b;
+  --color-ink-muted: #6c4a3d;
+  --color-caramel: #9e590d;
+  --color-gold: #d9932b;
+  --color-ruby: #9e2335;
+  --color-lime-fresh: #44651e;
+}
+
+:root {
+  --bg-ivory: #fbf7f2;
+  --bg-caramel-mist: #f5ecdd;
+  --bg-champagne: #f6ebe4;
+  --bg-rose-tint: #f7ecee;
+  --bg-cocoa-dark: #3b2219;
+  --ink-espresso: #3b231b;
+  --ink-muted: #6c4a3d;
+  --accent-caramel: #9e590d;
+  --accent-gold: #d9932b;
+  --accent-ruby: #9e2335;
+  --accent-lime: #44651e;
+  --border-hairline: rgba(59, 35, 27, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Focus visibility for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--accent-ruby);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  background: var(--bg-cocoa-dark);
+  color: #fbf7f2;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-220%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hero SVG arched text rotation */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arch-spin {
+  animation: slowSpin 42s linear infinite;
+  transform-origin: center;
+}
+
+.arch-spin.is-paused {
+  animation-play-state: paused;
+}
+
+/* Gentle floating drift for Hero orbiting medallions */
+@keyframes gentleFloatA {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes gentleFloatB {
+  0%, 100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-1.5deg);
+  }
+}
+
+.float-a {
+  animation: gentleFloatA 6.5s ease-in-out infinite;
+}
+
+.float-b {
+  animation: gentleFloatB 7.8s ease-in-out infinite;
+}
+
+.float-paused {
+  animation-play-state: paused;
+}
+
+/* Infinite Marquee Track */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 46s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Architectural chamfered bottom corners (inspired by Célia Cakes selection band) */
+.chamfered-band {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), calc(100% - 48px) 100%, 48px 100%, 0 calc(100% - 48px));
+}
+
+@media (max-width: 768px) {
+  .chamfered-band {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px));
+  }
+}
+
+/* Subtle organic grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(59, 35, 27, 0.04) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Reduced horizontal scrollbar hiding on touch carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom hairline underline curve animation */
+.draw-arc path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .arch-spin,
+  .float-a,
+  .float-b,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

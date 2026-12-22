@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alynes-sweet-home.vercel.app/sitemap.xml

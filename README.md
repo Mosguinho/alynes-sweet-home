@@ -9,14 +9,14 @@ Bilingual (**Português BR / English**) editorial portfolio and WhatsApp inquiry
 ## Highlights
 
 - Official vector recreation of the `Alyne's SWEET HOME — Homemade with love ♡` mark
-- Interactive circular Hero showcase with rotating arched typography, dynamic slide palettes, orbiting craft medallions, swipe/arrow navigation, motion pause control, and lazy-loaded Three.js ambient caramel sugar particles
-- Signature horizontal marquee of arch/capsule cards with pause control and mobile scroll-snap rail
-- Full-bleed editorial banner with GSAP ScrollTrigger parallax
-- Chamfered selection band and 4 artisanal differentials
+- Editorial split Hero (`HeroAtelier`) with bespoke **Por fora / Por dentro** interactive texture switcher, 3 real product collections, motion pause control, and lazy-loaded Three.js ambient caramel sugar particles
+- Asymmetric Signature Duet + visitor-controlled Lookbook rail (`SignatureShowcase`) with manual arrows, scroll-snap, and zero forced auto-marquee
+- Dark cocoa split editorial manifesto (`EditorialBanner`) with dual macro photography and GSAP ScrollTrigger parallax
+- Clean linen selection band with 3 aligned order modalities and numbered `01`–`04` artisanal differentials
 - Filterable interactive portfolio with Lightbox modal and direct links to the original Instagram posts
-- Responsive social mosaic (5 circular photos on desktop, 2-column grouped layout with bio/contact in between on mobile) + real Instagram Highlights strip
+- High-resolution **1080×1080** portrait of Alyne (`alyne-profile.jpg`) inside the editorial About showcase (2-column grouped mosaic with bio/contact in between on mobile) + real Instagram Highlights strip
 - Verifiable social proof (verbatim Instagram comments with source links + Feedbacks highlight CTA)
-- Accessible FAQ accordion & bilingual custom order form synchronized with selected sweets and WhatsApp URL generator (`wa.me/18572726742`)
+- Accessible FAQ accordion & 2-column bilingual custom order studio synchronized with selected sweets and WhatsApp URL generator (`wa.me/18572726742`)
 - Full `prefers-reduced-motion` support, semantic HTML, SEO metadata, Open Graph, and JSON-LD `Bakery` schema
 
 ## Scripts

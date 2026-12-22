@@ -3,8 +3,8 @@ import { Locale, OrderFormState, OrderOption, SelectedSweet, SweetItem } from '.
 import { SWEETS_CATALOG } from './data/catalog';
 import { UI_COPY } from './data/i18n';
 import { Header } from './components/Header';
-import { HeroCircular } from './components/HeroCircular';
-import { SignatureMarquee } from './components/SignatureMarquee';
+import { HeroAtelier } from './components/HeroAtelier';
+import { SignatureShowcase } from './components/SignatureShowcase';
 import { EditorialBanner } from './components/EditorialBanner';
 import { DifferentialsSection } from './components/DifferentialsSection';
 import { InteractivePortfolio } from './components/InteractivePortfolio';
@@ -139,13 +139,15 @@ export function App() {
       />
 
       <main id="main-content">
-        <HeroCircular
+        <HeroAtelier
           locale={locale}
+          selectedSweets={selectedSweets}
+          onToggleSelect={toggleSelectSweet}
           onOpenSweetById={openSweetById}
           onOrderDirect={handleOrderDirect}
         />
 
-        <SignatureMarquee
+        <SignatureShowcase
           locale={locale}
           selectedSweets={selectedSweets}
           onToggleSelect={toggleSelectSweet}

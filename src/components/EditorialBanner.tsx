@@ -14,8 +14,8 @@ interface EditorialBannerProps {
 
 export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
+  const mainPhotoRef = useRef<HTMLDivElement>(null);
+  const detailPhotoRef = useRef<HTMLDivElement>(null);
   const copy = UI_COPY[locale];
 
   useEffect(() => {
@@ -23,25 +23,28 @@ export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProp
     if (mq.matches || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      if (textRef.current) {
-        gsap.to(textRef.current, {
-          xPercent: -24,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.9,
-          },
-        });
-      }
-      if (bgRef.current) {
+      if (mainPhotoRef.current) {
         gsap.fromTo(
-          bgRef.current,
-          { scale: 1.12, yPercent: -5 },
+          mainPhotoRef.current,
+          { yPercent: 4 },
           {
-            scale: 1.03,
-            yPercent: 5,
+            yPercent: -4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.9,
+            },
+          }
+        );
+      }
+      if (detailPhotoRef.current) {
+        gsap.fromTo(
+          detailPhotoRef.current,
+          { yPercent: -8 },
+          {
+            yPercent: 8,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -57,61 +60,87 @@ export function EditorialBanner({ locale, onScrollToOrder }: EditorialBannerProp
     return () => ctx.revert();
   }, []);
 
-  const line = `${copy.editorial.marqueeLine}${copy.editorial.marqueeLine}${copy.editorial.marqueeLine}`;
-
   return (
     <section
       ref={sectionRef}
       aria-label={copy.editorial.eyebrow}
-      className="relative flex min-h-[420px] sm:min-h-[520px] lg:min-h-[580px] flex-col justify-between overflow-hidden bg-[#3B2219] text-[#FBF7F2]"
+      className="relative overflow-hidden bg-[#2D1912] text-[#FBF7F2] py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-10"
     >
-      {/* Full-bleed macro photograph of glossy golden caramelized balas */}
-      <img
-        ref={bgRef}
-        src="/images/instagram/bala-brilho-clean.jpg"
-        alt="Macro das balas caramelizadas douradas e brilhantes da Alyne's Sweet Home"
-        width={1200}
-        height={900}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-80"
-      />
-      {/* Rich espresso gradient scrim for WCAG AA+ contrast */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#2A160E]/92 via-[#2A160E]/48 to-[#2A160E]/65"
-      />
+      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
+        {/* Left: Dark Cocoa Editorial Manifesto */}
+        <div className="max-w-xl">
+          <p className="text-[0.74rem] font-medium uppercase tracking-[0.28em] text-[#F3CF8D]">
+            {copy.editorial.eyebrow}
+          </p>
 
-      {/* Top Eyebrow */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14">
-        <p className="text-[0.74rem] font-medium uppercase tracking-[0.28em] text-[#F3CF8D]">
-          {copy.editorial.eyebrow}
-        </p>
-      </div>
+          <h2
+            style={{ fontFamily: 'var(--font-display)' }}
+            className="mt-4 text-[clamp(2.25rem,4.6vw,3.6rem)] leading-[1.05] tracking-[0.02em] text-[#FBF7F2]"
+          >
+            {copy.editorial.headline}
+          </h2>
 
-      {/* Oversized Scrolling Editorial Display Type */}
-      <div className="relative z-10 my-8 overflow-hidden pointer-events-none select-none">
-        <div
-          ref={textRef}
-          style={{ fontFamily: 'var(--font-display)' }}
-          className="whitespace-nowrap text-[clamp(3.2rem,9.5vw,7.6rem)] leading-none tracking-[0.06em] text-[#FBF7F2]/90"
-        >
-          {line}
+          <p
+            style={{ fontFamily: 'var(--font-serif)' }}
+            className="mt-5 text-[1.2rem] sm:text-[1.32rem] italic leading-relaxed text-[#F3E5D4]"
+          >
+            {copy.editorial.quote}
+          </p>
+
+          {/* 3 Authentic Craft Notes */}
+          <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-[#FBF7F2]/16 pt-7">
+            {copy.editorial.notes.map((note) => (
+              <div key={note.label}>
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#F3CF8D]">
+                  {note.label}
+                </dt>
+                <dd className="mt-1.5 text-[0.86rem] leading-snug text-[#FBF7F2]/88">
+                  {note.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <button
+            type="button"
+            onClick={onScrollToOrder}
+            className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FBF7F2] px-6 text-[0.75rem] font-medium uppercase tracking-[0.2em] text-[#2D1912] hover:bg-[#F3CF8D] transition-colors cursor-pointer"
+          >
+            <span>{copy.editorial.cta}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
-      </div>
 
-      {/* Bottom Copy & Action */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col sm:flex-row sm:items-end justify-between gap-6 px-5 sm:px-8 lg:px-12 pb-10 sm:pb-14">
-        <p className="max-w-lg text-[0.98rem] sm:text-[1.08rem] leading-relaxed text-[#FBF7F2]/95">
-          {copy.editorial.quote}
-        </p>
-        <button
-          type="button"
-          onClick={onScrollToOrder}
-          className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-[#FBF7F2] px-6 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-[#3B2219] hover:bg-[#F3CF8D] transition-colors cursor-pointer shrink-0"
-        >
-          <span>{copy.editorial.cta}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        {/* Right: Dual Macro Photo Composition with ScrollTrigger Parallax */}
+        <div className="relative mx-auto w-full max-w-[540px] lg:max-w-none pb-8 sm:pb-12">
+          <div
+            ref={mainPhotoRef}
+            className="overflow-hidden rounded-[28px] border border-[#FBF7F2]/14 shadow-[0_32px_70px_-30px_rgba(0,0,0,0.65)] aspect-[4/4.2] sm:aspect-[4/3.8]"
+          >
+            <img
+              src="/images/instagram/bala-brilho-clean.jpg"
+              alt="Balas caramelizadas douradas e brilhantes feitas à mão na Alyne's Sweet Home"
+              width={800}
+              height={760}
+              loading="lazy"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          <div
+            ref={detailPhotoRef}
+            className="hidden sm:block absolute -bottom-2 -left-6 w-[44%] aspect-[4/3] overflow-hidden rounded-[20px] border-4 border-[#2D1912] shadow-2xl"
+          >
+            <img
+              src="/images/instagram/bala-calda.jpg"
+              alt="Detalhe do caramelo âmbar escorrendo sobre as balas na cozinha da Alyne"
+              width={420}
+              height={320}
+              loading="lazy"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
